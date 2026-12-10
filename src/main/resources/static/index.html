@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Uma piada, por favor</title>
+	<style>
+		:root {
+			color-scheme: light;
+			font-family: system-ui, sans-serif;
+			background: #f4f1eb;
+			color: #25231f;
+		}
+
+		body {
+			min-height: 100vh;
+			margin: 0;
+			display: grid;
+			place-items: center;
+		}
+
+		main {
+			width: min(90vw, 32rem);
+			padding: 2.5rem;
+			border-radius: 1.25rem;
+			background: white;
+			box-shadow: 0 1rem 3rem #25231f14;
+			text-align: center;
+		}
+
+		h1 {
+			margin-top: 0;
+			font-size: clamp(1.8rem, 6vw, 2.5rem);
+		}
+
+		p {
+			line-height: 1.6;
+		}
+
+		button {
+			margin-top: 1rem;
+			padding: 0.8rem 1.2rem;
+			border: 0;
+			border-radius: 0.7rem;
+			background: #5146e5;
+			color: white;
+			font: inherit;
+			font-weight: 650;
+			cursor: pointer;
+		}
+
+		button:disabled {
+			opacity: 0.65;
+			cursor: wait;
+		}
+
+		#piada {
+			min-height: 3rem;
+			margin-top: 1.5rem;
+			white-space: pre-wrap;
+		}
+	</style>
+</head>
+<body>
+<main>
+	<h1>Uma piada, por favor</h1>
+	<p>Clique e deixe o Gemini tentar fazer você rir.</p>
+	<button id="contar" type="button">Contar uma piada</button>
+	<p id="piada" aria-live="polite"></p>
+</main>
+<script>
+	const button = document.querySelector("#contar");
+	const output = document.querySelector("#piada");
+
+	button.addEventListener("click", async () => {
+		button.disabled = true;
+		output.textContent = "Pensando em uma piada...";
+
+		try {
+			const response = await fetch("/api/piada");
+			if (!response.ok) {
+				throw new Error("Não foi possível gerar uma piada.");
+			}
+
+			const result = await response.json();
+			output.textContent = result.piada;
+		} catch {
+			output.textContent = "Ops! Não foi possível buscar uma piada. Tente novamente.";
+		} finally {
+			button.disabled = false;
+		}
+	});
+</script>
+</body>
+</html>
