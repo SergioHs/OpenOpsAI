@@ -70,11 +70,11 @@ public class ToolService {
                 ## Setup
                 - Java 21+
                 - Spring Boot 3.3.0
-                - Gemini API Key
+                - Google Gemini API Key
                 
                 ## Running
                 ```bash
-                export GEMINI_API_KEY=your-key
+                export GOOGLE_API_KEY=your-key
                 mvn spring-boot:run
                 ```""";
                 
@@ -91,11 +91,11 @@ public class ToolService {
             Query: %s
             
             Results (5 matches):
-            1. GeminiService.java:34 - public String chat(String message)
-            2. ChatController.java:16 - @PostMapping("/api/chat")
+            1. GeminiService.java - ChatClient based chat(String message)
+            2. ChatController.java - @PostMapping("/api/chat")
             3. ToolService.java:5 - public ToolCall execute...()
-            4. application.yml:12 - gemini.api.key
-            5. ChatResponse.java:3 - record ChatResponse(String response)
+            4. application.properties - Spring AI Gemini configuration
+            5. ChatController.java - response and tool call DTO
             
             Search completed in 125ms
             """, query);
@@ -110,13 +110,14 @@ public class ToolService {
             Project: %s
             
             Dependencies:
-            - spring-boot-starter-web:3.3.0 ✓
+            - spring-boot-starter-web:3.5.14 ✓
+            - spring-ai-starter-model-google-genai:1.1.5 ✓
             - lombok:1.18.30 ✓
             - jackson-databind:2.17.0 ✓
             
             Vulnerabilities: 0
             Outdated: 1
-            - spring-boot (3.3.0 → 3.3.1 available)
+            - Dependency versions shown here are simulated
             
             Total: 3 dependencies, 23 transitive
             """, projectPath);

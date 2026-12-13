@@ -1,144 +1,41 @@
-# OpenOps AI - Tool Calling Demo
+# OpenOps AI
 
-Agentic Operations Assistant com **Tool Calling** implementado em Spring Boot 3.3.0 + Java 21.
+Assistente de operações com API de chat em Spring Boot, Spring AI e Gemini. A aplicação também demonstra cinco ferramentas simuladas, acionadas por palavras-chave; elas não executam comandos reais nem acessam repositórios externos.
 
-## 🚀 Funcionalidades Implementadas
+## Requisitos
 
-- ✅ **API REST** para chat com Gemini 
-- ✅ **Tool Calling Simulation** com 5 exemplos de tools
-- ✅ **CORS habilitado** para frontend
-- ✅ **Detecção automática** de keywords para disparar tools
-- ✅ **Execução de tools** e retorno de resultados para Gemini
-- ✅ **Build com Maven** e JAR executável
+- JDK 21
+- Chave da Gemini API criada no [Google AI Studio](https://aistudio.google.com/)
 
-## 📋 Tools Disponíveis
+## Configuração e execução
 
-| Tool | Keyword | Descrição |
-|------|---------|-----------|
-| `repository_info` | repositório, repository | Info sobre repositórios |
-| `git_command` | git, commit | Comandos Git (log, status, etc) |
-| `filesystem_read` | arquivo, file | Leitura de arquivos |
-| `code_search` | código, search, buscar | Busca em código |
-| `dependency_analyzer` | dependência, dependency | Análise de dependências |
-
-## 🛠️ Setup
-
-### Requisitos
-- **Java 21** (C:\Program Files\Java\jdk-21.0.10+7)
-- Maven 3.8+
-
-### Instalação
-
-```bash
-cd C:\www\spring-ai-demo
-
-# Build
-mvn clean package -DskipTests
-
-# Run com API key (obtenha em https://aistudio.google.com)
-set GEMINI_API_KEY=your-actual-api-key
-java -jar target/spring-ai-demo-0.0.1-SNAPSHOT.jar
-```
-
-Servidor inicia em `http://localhost:8080`
-
-## 📡 API
-
-### Chat com Tool Calling
-
-**Endpoint:** `POST /api/chat`
-
-**Request:**
-```json
-{
-  "message": "Show me the repository info and git commits"
-}
-```
-
-**Response:**
-```json
-{
-  "response": "Based on the repository and git information...",
-  "tool_calls": [
-    {
-      "tool_name": "repository_info",
-      "tool_input": "spring-ai-demo",
-      "tool_output": "Repository: spring-ai-demo\nStatus: Active\n...",
-      "execution_time_ms": 1,
-      "timestamp": "2026-12-10T19:29:25.493Z"
-    },
-    {
-      "tool_name": "git_command",
-      "tool_input": "log",
-      "tool_output": "commit a1b2c3d4...",
-      "execution_time_ms": 0,
-      "timestamp": "2026-12-10T19:29:25.510Z"
-    }
-  ]
-}
-```
-
-## 🔄 Fluxo de Tool Calling
-
-```
-1. User Message → ChatController
-       ↓
-2. ToolService.detectAndExecuteTools(message)
-       ↓
-3. Tools executam com base em keywords
-       ↓
-4. Resultados combinados em contexto
-       ↓
-5. GeminiService.chat(contexto) → Gemini API
-       ↓
-6. Response + tool_calls retornam ao cliente
-```
-
-## 📂 Estrutura do Projeto
-
-```
-src/main/java/spring/ai/example/spring_ai_demo/
-├── config/
-│   ├── RestClientConfig.java      # RestTemplate bean
-│   └── WebConfig.java              # CORS config
-├── controller/
-│   └── ChatController.java         # API endpoints
-├── service/
-│   ├── GeminiService.java         # Chamadas à API Gemini
-│   └── ToolService.java           # Tool execution
-├── dto/
-│   └── ToolCall.java              # Tool call record
-└── SpringAiDemoApplication.java   # Main
-```
-
-## 🧪 Teste com PowerShell
+Defina a chave no ambiente do terminal. Não grave a chave em arquivos versionados.
 
 ```powershell
-# Setup
-$env:GEMINI_API_KEY = "your-api-key"
-$json = @{"message"="Show repository info"} | ConvertTo-Json
-
-# Test
-$response = Invoke-WebRequest -Uri "http://localhost:8080/api/chat" `
-  -Method POST -ContentType "application/json" -Body $json
-  
-$response.Content | ConvertFrom-Json | ConvertTo-Json
+$env:GOOGLE_API_KEY = "sua-chave"
+.\mvnw.cmd spring-boot:run
 ```
 
-## 🔮 Próximos Passos
+No macOS/Linux:
 
-- Integrar com MCPs reais (GitHub, Git, Filesystem)
-- Adicionar persistência com PostgreSQL
-- Implementar Redis para caching
-- Adicionar observability (metrics, traces)
-- Criar frontend React completo
-- Suportar streaming de respostas
+```bash
+export GOOGLE_API_KEY="sua-chave"
+./mvnw spring-boot:run
+```
 
-## 📝 Notas
+A aplicação inicia em `http://localhost:8080`. A interface de chat está em `/demo.html`; a API recebe `POST /api/chat`:
 
-- Atualmente usa **simulação de tools** para demonstração do conceito
-- API key do Gemini é obrigatória para respostas reais
-- Tool calling é detectado por keywords simples - pode ser expandido
-- Sem Spring AI BOM/starter - usando RestTemplate direto com Gemini API
-- **Java 21** é mandatório
+```json
+{"message":"Mostre informações do repositório e os commits recentes"}
+```
 
+A resposta contém `response` e `tool_calls`. O modelo e a chave são configurados em `src/main/resources/application.properties`; o padrão é `gemini-2.5-flash` e a chave vem da variável `GOOGLE_API_KEY`.
+
+## Implementação atual
+
+- `ChatController` identifica ferramentas por palavras-chave, constrói o contexto e encaminha a solicitação.
+- `ToolService` retorna dados de demonstração fixos; não representa chamadas reais ao Git, filesystem, GitHub ou analisadores de dependências.
+- `GeminiService` envia a conversa usando `ChatClient` do Spring AI.
+- `src/main/resources/static/demo.html` fornece uma interface simples para a API.
+
+Use apenas mensagens de demonstração: as ferramentas atuais não leem nem alteram o ambiente.
