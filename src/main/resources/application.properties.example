@@ -6,7 +6,7 @@ server.port=8080
 server.servlet.context-path=/
 
 openai.model=gpt-4o-mini
-openai.api.key=${OPENAI_API_KEY}
+openai.api.key=YOUR_OPENAI_API_KEY_HERE
 
 logging.level.root=INFO
 logging.level.org.springframework=INFO
