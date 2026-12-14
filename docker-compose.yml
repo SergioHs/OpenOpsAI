@@ -1,0 +1,128 @@
+version: '3.9'
+
+services:
+  # PostgreSQL 15 com pgvector
+  postgres:
+    image: pgvector/pgvector:pg15-latest
+    container_name: openops-postgres
+    environment:
+      POSTGRES_DB: openops_db
+      POSTGRES_USER: openops_user
+      POSTGRES_PASSWORD: openops_password
+      POSTGRES_INITDB_ARGS: "-c shared_preload_libraries=vector"
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openops_user -d openops_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - openops-network
+    profiles:
+      - dev
+      - prod
+
+  # Redis (opcional, para cache)
+  redis:
+    image: redis:7-alpine
+    container_name: openops-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - openops-network
+    profiles:
+      - dev
+      - prod
+
+  # pgAdmin (ferramentas de debug, opcional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: openops-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@openops.local
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - openops-network
+    profiles:
+      - dev
+
+  # Backend Spring Boot
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openops-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/openops_db
+      SPRING_DATASOURCE_USERNAME: openops_user
+      SPRING_DATASOURCE_PASSWORD: openops_password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+      SPRING_FLYWAY_ENABLED: "true"
+      SPRING_FLYWAY_LOCATIONS: classpath:db/migration
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-sk-default}
+      JAVA_OPTS: "-XX:+UseG1GC -XX:MaxRAMPercentage=75.0"
+      LOGGING_LEVEL_ROOT: INFO
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK: INFO
+      LOGGING_LEVEL_SPRING_AI_EXAMPLE: DEBUG
+      SERVER_SHUTDOWN: graceful
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,metrics,info,prometheus
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src:ro
+      - ./.mvn:/app/.mvn:ro
+    networks:
+      - openops-network
+    profiles:
+      - dev
+      - prod
+
+  # Testcontainers (perfil test)
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    container_name: openops-test
+    environment:
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    volumes:
+      - ./target:/app/target
+    networks:
+      - openops-network
+    profiles:
+      - test
+
+volumes:
+  pgdata:
+    driver: local
+  redis-data:
+    driver: local
+
+networks:
+  openops-network:
+    driver: bridge

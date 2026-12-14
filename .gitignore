@@ -37,3 +37,20 @@ src/main/resources/application.properties
 .env
 .env.local
 src/main/resources/application.properties
+
+### Docker ###
+docker-compose.override.yml
+.dockerignore
+*.log
+
+### Database ###
+pgdata/
+redis-data/
+*.sql~
+
+### IDE ###
+*.swp
+*.swo
+*~
+.DS_Store
+
