@@ -1,21 +1,21 @@
-# OpenOps AI - Tool Calling Demo
+# OpenOps AI - Tool Calling MVP
 
-Agentic Operations Assistant com **Tool Calling** implementado em Spring Boot 3.3.0 + Java 21.
+Assistente de Operações com **Tool Calling** implementado em Spring Boot 3.3.0 + Java 21.
 
-## 🚀 Funcionalidades Implementadas
+## 🚀 Funcionalidades
 
-- ✅ **API REST** para chat com Gemini 
-- ✅ **Tool Calling Simulation** com 5 exemplos de tools
+- ✅ **API REST** para chat com OpenAI (GPT-4o-mini)
+- ✅ **Tool Calling** com 5 exemplos de tools simuladas
 - ✅ **CORS habilitado** para frontend
 - ✅ **Detecção automática** de keywords para disparar tools
-- ✅ **Execução de tools** e retorno de resultados para Gemini
+- ✅ **Execução de tools** e retorno de resultados para LLM
 - ✅ **Build com Maven** e JAR executável
 
 ## 📋 Tools Disponíveis
 
 | Tool | Keyword | Descrição |
 |------|---------|-----------|
-| `repository_info` | repositório, repository | Info sobre repositórios |
+| `repository_info` | repositório, repository | Informações do repositório |
 | `git_command` | git, commit | Comandos Git (log, status, etc) |
 | `filesystem_read` | arquivo, file | Leitura de arquivos |
 | `code_search` | código, search, buscar | Busca em código |
@@ -26,17 +26,28 @@ Agentic Operations Assistant com **Tool Calling** implementado em Spring Boot 3.
 ### Requisitos
 - **Java 21** (C:\Program Files\Java\jdk-21.0.10+7)
 - Maven 3.8+
+- **OpenAI API Key** (obtenha em https://platform.openai.com/api-keys)
 
 ### Instalação
 
 ```bash
-cd C:\www\spring-ai-demo
+git clone https://github.com/SergioHs/OpenOpsAI.git
+cd spring-ai-demo
 
+# Copiar template de config
+cp src/main/resources/application.properties.example src/main/resources/application.properties
+
+# Adicionar sua chave OpenAI no arquivo application.properties
+# openai.api.key=sk-proj-...
+```
+
+### Build e Execução
+
+```bash
 # Build
 mvn clean package -DskipTests
 
-# Run com API key (obtenha em https://aistudio.google.com)
-set GEMINI_API_KEY=your-actual-api-key
+# Run
 java -jar target/spring-ai-demo-0.0.1-SNAPSHOT.jar
 ```
 
@@ -59,22 +70,27 @@ Servidor inicia em `http://localhost:8080`
 ```json
 {
   "response": "Based on the repository and git information...",
-  "tool_calls": [
+  "toolsExecuted": 2,
+  "tools": [
     {
-      "tool_name": "repository_info",
-      "tool_input": "spring-ai-demo",
-      "tool_output": "Repository: spring-ai-demo\nStatus: Active\n...",
-      "execution_time_ms": 1,
-      "timestamp": "2026-12-10T19:29:25.493Z"
-    },
-    {
-      "tool_name": "git_command",
-      "tool_input": "log",
-      "tool_output": "commit a1b2c3d4...",
-      "execution_time_ms": 0,
-      "timestamp": "2026-12-10T19:29:25.510Z"
+      "name": "repository_info",
+      "input": "spring-ai-demo",
+      "output": "Repository: spring-ai-demo...",
+      "executionTime": 1,
+      "timestamp": "2026-12-14T19:42:00Z"
     }
   ]
+}
+```
+
+### Listar Modelos Disponíveis
+
+**Endpoint:** `GET /api/models`
+
+**Response:**
+```json
+{
+  "models": ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo", "gpt-4", "gpt-3.5-turbo"]
 }
 ```
 
@@ -89,9 +105,9 @@ Servidor inicia em `http://localhost:8080`
        ↓
 4. Resultados combinados em contexto
        ↓
-5. GeminiService.chat(contexto) → Gemini API
+5. OpenAIService.chat(contexto) → OpenAI API
        ↓
-6. Response + tool_calls retornam ao cliente
+6. Response + tools retornam ao cliente
 ```
 
 ## 📂 Estrutura do Projeto
@@ -102,11 +118,13 @@ src/main/java/spring/ai/example/spring_ai_demo/
 │   ├── RestClientConfig.java      # RestTemplate bean
 │   └── WebConfig.java              # CORS config
 ├── controller/
-│   └── ChatController.java         # API endpoints
+│   └── ChatController.java         # POST /api/chat, GET /api/models
 ├── service/
-│   ├── GeminiService.java         # Chamadas à API Gemini
-│   └── ToolService.java           # Tool execution
+│   ├── OpenAIService.java         # Chamadas à API OpenAI
+│   └── ToolService.java           # 5 tools simuladas
 ├── dto/
+│   ├── ChatRequest.java           # Request DTO
+│   ├── ChatResponse.java          # Response DTO
 │   └── ToolCall.java              # Tool call record
 └── SpringAiDemoApplication.java   # Main
 ```
@@ -114,31 +132,43 @@ src/main/java/spring/ai/example/spring_ai_demo/
 ## 🧪 Teste com PowerShell
 
 ```powershell
-# Setup
-$env:GEMINI_API_KEY = "your-api-key"
-$json = @{"message"="Show repository info"} | ConvertTo-Json
-
 # Test
-$response = Invoke-WebRequest -Uri "http://localhost:8080/api/chat" `
+$json = @{"message"="Show repository info"} | ConvertTo-Json
+$response = Invoke-RestMethod -Uri "http://localhost:8080/api/chat" `
   -Method POST -ContentType "application/json" -Body $json
   
-$response.Content | ConvertFrom-Json | ConvertTo-Json
+$response | ConvertTo-Json -Depth 10
 ```
+
+## 🌐 Frontend Web
+
+Acesse a interface interativa em: **http://localhost:8080/demo.html**
 
 ## 🔮 Próximos Passos
 
 - Integrar com MCPs reais (GitHub, Git, Filesystem)
 - Adicionar persistência com PostgreSQL
 - Implementar Redis para caching
-- Adicionar observability (metrics, traces)
+- Adicionar observability (Prometheus, Jaeger)
 - Criar frontend React completo
 - Suportar streaming de respostas
 
-## 📝 Notas
+## ⚠️ Notas Importantes
 
-- Atualmente usa **simulação de tools** para demonstração do conceito
-- API key do Gemini é obrigatória para respostas reais
-- Tool calling é detectado por keywords simples - pode ser expandido
-- Sem Spring AI BOM/starter - usando RestTemplate direto com Gemini API
-- **Java 21** é mandatório
+1. **Java 21 é mandatório**
+2. **Spring AI não é usado** - Usamos RestTemplate direto com OpenAI API
+3. **Tools são simuladas** - Demonstram o conceito; MCPs reais virão depois
+4. **API Key** - Configurada em `application.properties` (git-ignored)
+5. **CORS habilitado** - Frontend pode fazer requests
+
+## 📝 Configuração
+
+Arquivo: `src/main/resources/application.properties`
+
+```properties
+spring.application.name=openops-ai
+openai.model=gpt-4o-mini
+openai.api.key=sk-proj-...
+server.port=8080
+```
 
