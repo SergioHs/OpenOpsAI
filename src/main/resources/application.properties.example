@@ -5,7 +5,7 @@ spring.web.cors.allowed-methods=GET,POST,PUT,DELETE,OPTIONS
 server.port=8080
 server.servlet.context-path=/
 
-openai.model=gpt-4o-mini
+openai.model=o3-mini
 openai.api.key=YOUR_OPENAI_API_KEY_HERE
 
 logging.level.root=INFO
