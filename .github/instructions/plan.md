@@ -7,112 +7,112 @@ OpenOps AI é um assistente agentic de operações que integra Spring Boot, Spri
 
 ## Estrutura de Aprendizado
 
-### ✅ DONE: Fundação Inicial
-- Spring Boot 3.3.0 project structure (Java 21)
-- Maven build configured
-- Frontend React app initialized
-- Project organized with package structure
+### ✅ FEITO: Fundação Inicial
+- Estrutura do projeto Spring Boot 3.3.0 (Java 21)
+- Build Maven configurado
+- App React frontend inicializado
+- Projeto organizado com estrutura de pacotes
 
-### Pressupostos/Fundação (5 todos)
-Setup local: PostgreSQL 15, Redis (opcional), Flyway migrations, JPA entities, Actuator metrics
-- ✅ Spring Boot project structure (já existe)
-- ✅ Maven setup (já existe)
-- TODO: PostgreSQL, Redis, Flyway migrations, JPA entities, Actuator
+### Pressupostos/Fundação (5 tarefas)
+Setup local: PostgreSQL 15, Redis (opcional), Flyway migrations, entidades JPA, Actuator metrics
+- ✅ Estrutura do projeto Spring Boot (já existe)
+- ✅ Setup Maven (já existe)
+- TODO: PostgreSQL, Redis, Flyway migrations, entidades JPA, Actuator
 
-### Aula 1: MCP & RAG (11 todos)
-**Conceitos**: Arquitetura MCP, integração Spring, RAG (retrieval, context, generation)
+### Aula 1: MCP & RAG (11 tarefas)
+**Conceitos**: Arquitetura MCP, integração Spring, RAG (retrieval, context injection, geração)
 **Prático**: Clientes MCP (GitHub, Git, Filesystem), busca por keyword, Gemini API
 
-### Aula 2: Vector Databases & Embeddings (10 todos)
-**Conceitos**: Embeddings, similarity search, armazenamento vetorial
-**Prático**: Serviço de embeddings, pgvector schema, busca semântica, ingestão de documentos, agente básico
+### Aula 2: Bancos Vetoriais & Embeddings (10 tarefas)
+**Conceitos**: Embeddings, busca por similaridade, armazenamento vetorial
+**Prático**: Serviço de embeddings, schema pgvector, busca semântica, ingestão de documentos, agente básico
 
-### Aula 3: Evaluation & Observabilidade (12 todos)
+### Aula 3: Avaliação & Observabilidade (12 tarefas)
 **Conceitos**: Métricas de avaliação de agentes, rastreamento distribuído, testing
-**Prático**: Tracking de execuções, OpenTelemetry, cost tracking, testes integrados, CI/CD
+**Prático**: Rastreamento de execuções, OpenTelemetry, cost tracking, testes integrados, CI/CD
 
 ---
 
-## Pressupostos/Fundação (5 todos)
+## Pressupostos/Fundação (5 tarefas)
 
 **Setup Local**: Apenas itens não existentes ainda
 
-### PENDING
-- [ ] **pressupostos-install-postgres** - Install PostgreSQL 15 locally
-  - Download and install PostgreSQL 15 on host machine, configure pgvector extension, create database and schema
-  - Install pgvector: `CREATE EXTENSION vector;`
+### PENDENTES
+- [ ] **pressupostos-instalar-postgres** - Instalar PostgreSQL 15 localmente
+  - Baixar e instalar PostgreSQL 15 na máquina hospedeira, configurar extensão pgvector, criar banco e schema
+  - Instalar pgvector: \CREATE EXTENSION vector;\
 
-- [ ] **pressupostos-install-redis** - Install Redis locally (optional)
-  - Download and install Redis for caching (not strictly required for MVP)
-  - Configure port and persistence if needed
+- [ ] **pressupostos-instalar-redis** - Instalar Redis localmente (opcional)
+  - Baixar e instalar Redis para cache (não é obrigatório para MVP)
+  - Configurar porta e persistência se necessário
 
-- [ ] **pressupostos-migrations** - Database schema and Flyway migrations
-  - Set up Flyway for schema versioning, create initial migration with audit tables
-  - *Depends on: pressupostos-install-postgres*
+- [ ] **pressupostos-migrations** - Schema do banco e Flyway migrations
+  - Configurar Flyway para versionamento de schema, criar migration inicial com tabelas de auditoria
+  - *Depende de: pressupostos-instalar-postgres*
 
-- [ ] **pressupostos-entity-models** - Base entity models and JPA repositories
-  - Define core entities: Execution, AuditLog, Document with relationships and repositories
+- [ ] **pressupostos-entidades-jpa** - Entidades base e repositórios JPA
+  - Definir entidades centrais: Execution, AuditLog, Document com relacionamentos e repositórios
 
-- [ ] **pressupostos-actuator** - Spring Actuator and baseline metrics
-  - Configure Actuator endpoints and Micrometer for monitoring
+- [ ] **pressupostos-actuator** - Spring Actuator e métricas baseline
+  - Configurar endpoints do Actuator e Micrometer para monitoramento
 
 ---
 
-## Aula 1: MCP & RAG (11 todos)
+## Aula 1: MCP & RAG (11 tarefas)
 
 **Objetivos de Aprendizado**:
 - Entender arquitetura e protocolo MCP
 - Integrar clientes MCP em Spring Boot
-- Compreender padrões RAG: retrieval, context injection, generation
+- Compreender padrões RAG: retrieval, context injection, geração
 - Configurar LLM com Gemini API
 
-### PENDING
+### PENDENTES
 
-#### MCP & Integração Spring (5 todos)
-- [ ] **aula1-mcp-theory** - MCP Architecture & Protocol Concepts
-  - Study MCP specification: resource types, tools, resources, prompts; design patterns for client-server integration
-  - *Depends on: pressupostos-install-postgres*
+#### MCP & Integração Spring (5 tarefas)
+- [ ] **aula1-mcp-teoria** - Conceitos de Arquitetura e Protocolo MCP
+  - Estudar especificação MCP: tipos de recursos, tools, resources, prompts; design patterns para integração cliente-servidor
+  - *Depende de: pressupostos-instalar-postgres*
 
-- [ ] **aula1-mcp-config** - MCP Client Configuration Module
-  - Implement Spring-based MCP client factory with lifecycle management and tool registration
-  - *Depends on: pressupostos-actuator*
+- [ ] **aula1-mcp-config** - Módulo de Configuração do Cliente MCP
+  - Implementar factory de cliente MCP baseado em Spring com gerenciamento de lifecycle e registro de tools
+  - *Depende de: pressupostos-actuator*
 
-- [ ] **aula1-mcp-github** - GitHub MCP Server Integration
-  - Integrate GitHub MCP: repository operations, issues, PRs with security context and error handling
-  - *Depends on: aula1-mcp-config*
+- [ ] **aula1-mcp-github** - Integração do Servidor MCP GitHub
+  - Integrar GitHub MCP: operações de repositório, issues, PRs com contexto de segurança e tratamento de erros
+  - *Depende de: aula1-mcp-config*
 
-- [ ] **aula1-mcp-git** - Git MCP Server Integration
-  - Integrate Git MCP: local commit history, branch inspection, diff operations
-  - *Depends on: aula1-mcp-config*
+- [ ] **aula1-mcp-git** - Integração do Servidor MCP Git
+  - Integrar Git MCP: histórico de commits local, inspeção de branches, operações de diff
+  - *Depende de: aula1-mcp-config*
 
-- [ ] **aula1-mcp-filesystem** - Filesystem MCP Server Integration
-  - Integrate Filesystem MCP with strict path restrictions and permission controls
-  - *Depends on: aula1-mcp-config*
+- [ ] **aula1-mcp-filesystem** - Integração do Servidor MCP Filesystem
+  - Integrar Filesystem MCP com restrições rigorosas de caminho e controles de permissão
+  - *Depende de: aula1-mcp-config*
 
-#### RAG & LLM (5 todos)
-- [ ] **aula1-rag-theory** - RAG Architecture & Retrieval Concepts
-  - Study RAG patterns: document chunking, retrieval strategies, context injection, source attribution
+#### RAG & LLM (5 tarefas)
+- [ ] **aula1-rag-teoria** - Conceitos de Arquitetura RAG & Retrieval
+  - Estudar padrões RAG: chunking de documentos, estratégias de retrieval, context injection, source attribution
 
-- [ ] **aula1-rag-gemini-config** - Gemini API Integration with Spring AI
-  - Configure Google AI SDK, Spring AI Gemini client, API key management, provider abstraction
-  - *Depends on: pressupostos-actuator*
+- [ ] **aula1-rag-gemini-config** - Integração Gemini API com Spring AI
+  - Configurar Google AI SDK, cliente Gemini do Spring AI, gerenciamento de chaves API, abstração de provider
+  - *Depende de: pressupostos-actuator*
 
-- [ ] **aula1-rag-document-entity** - Document Storage Entity & Repository
-  - Create Document entity (content, source, metadata) with JPA repository and finder methods
-  - *Depends on: pressupostos-entity-models, pressupostos-install-postgres*
+- [ ] **aula1-rag-entidade-documento** - Entidade de Armazenamento de Documentos & Repositório
+  - Criar entidade Document (content, source, metadata) com repositório JPA e métodos de busca
+  - *Depende de: pressupostos-entidades-jpa, pressupostos-instalar-postgres*
 
-- [ ] **aula1-rag-simple-search** - Simple Keyword-based Document Search
-  - Implement basic SQL-based document retrieval for RAG context building
-  - *Depends on: aula1-rag-document-entity, pressupostos-install-postgres*
+- [ ] **aula1-rag-busca-simples** - Busca de Documentos por Keyword Simples
+  - Implementar retrieval básico baseado em SQL para construir contexto RAG
+  - *Depende de: aula1-rag-entidade-documento, pressupostos-instalar-postgres*
 
-#### Frontend & Deployment Mínimo (1 todo)
-- [ ] **aula1-frontend-basic** - Basic React Chat Interface (Extra)
-  - Create minimal chat UI with message input and display, connect to backend API stub
-  - *Depends on: aula1-rag-gemini-config*
+#### Frontend & Deployment Mínimo (1 tarefa)
+- [ ] **aula1-frontend-basico** - Interface de Chat React Básica (Extra)
+  - Criar UI de chat mínima com entrada de mensagens e display, conectar ao stub da API backend
+  - *Depende de: aula1-rag-gemini-config*
 
 ---
 
-## Aula 2: Vector Databases & Embeddings (10 todos)
+## Aula 2: Bancos Vetoriais & Embeddings (10 tarefas)
 
 **Objetivos de Aprendizado**:
 - Compreender embeddings e representações vetoriais
@@ -120,49 +120,49 @@ Setup local: PostgreSQL 15, Redis (opcional), Flyway migrations, JPA entities, A
 - Integrar embeddings do Gemini
 - Construir agente básico com LLM
 
-### PENDING
+### PENDENTES
 
-#### Vector Databases & Embeddings (5 todos)
-- [ ] **aula2-embeddings-theory** - Embeddings & Vector Similarity Theory
-  - Study embedding models, dimensionality, similarity metrics (cosine, euclidean), vector operations
+#### Bancos Vetoriais & Embeddings (5 tarefas)
+- [ ] **aula2-embeddings-teoria** - Teoria de Embeddings & Similaridade Vetorial
+  - Estudar modelos de embedding, dimensionalidade, métricas de similaridade (coseno, euclidiana), operações vetoriais
 
-- [ ] **aula2-embedding-service** - Vector Embedding Service with Gemini
-  - Implement embedding generation using Google Gemini embedding API, batch processing
-  - *Depends on: aula1-rag-gemini-config*
+- [ ] **aula2-servico-embedding** - Serviço de Embedding Vetorial com Gemini
+  - Implementar geração de embeddings usando Google Gemini embedding API, processamento em batch
+  - *Depende de: aula1-rag-gemini-config*
 
-- [ ] **aula2-pgvector-schema** - pgvector Schema: Document Embeddings
-  - Add vector column to Document table, create indexes for similarity search
-  - *Depends on: pressupostos-install-postgres*
+- [ ] **aula2-schema-pgvector** - Schema pgvector: Embeddings de Documentos
+  - Adicionar coluna vetorial na tabela Document, criar índices para busca por similaridade
+  - *Depende de: pressupostos-instalar-postgres*
 
-- [ ] **aula2-semantic-search** - Semantic Search with pgvector
-  - Implement vector similarity search (cosine distance) in repository for RAG context retrieval
-  - *Depends on: aula2-pgvector-schema, pressupostos-install-postgres*
+- [ ] **aula2-busca-semantica** - Busca Semântica com pgvector
+  - Implementar busca por similaridade vetorial (distância coseno) no repositório para retrieval de contexto RAG
+  - *Depende de: aula2-schema-pgvector, pressupostos-instalar-postgres*
 
-- [ ] **aula2-document-ingestion** - Document Ingestion Pipeline
-  - Build API endpoint to upload documents, extract text, generate embeddings, store in DB
-  - *Depends on: aula2-embedding-service, aula2-semantic-search, pressupostos-install-postgres*
+- [ ] **aula2-ingestao-documentos** - Pipeline de Ingestão de Documentos
+  - Construir endpoint de API para upload de documentos, extração de texto, geração de embeddings, armazenamento em DB
+  - *Depende de: aula2-servico-embedding, aula2-busca-semantica, pressupostos-instalar-postgres*
 
-#### RAG & Agentes (3 todos)
-- [ ] **aula2-rag-with-vectors** - RAG Context Generation with Vector Search
-  - Enhance RAG to use semantic search instead of keyword matching, inject relevant documents into prompts
-  - *Depends on: aula2-document-ingestion*
+#### RAG & Agentes (3 tarefas)
+- [ ] **aula2-rag-com-vetores** - Geração de Contexto RAG com Busca Vetorial
+  - Aprimorar RAG para usar busca semântica em vez de keyword matching, injetar documentos relevantes em prompts
+  - *Depende de: aula2-ingestao-documentos*
 
-- [ ] **aula2-agent-basics** - Basic Agent Orchestration with LLM
-  - Implement simple agent loop: parse request -> retrieve context -> call LLM -> format response
-  - *Depends on: aula2-rag-with-vectors*
+- [ ] **aula2-agente-basico** - Orquestração Básica de Agentes com LLM
+  - Implementar loop de agente simples: parse request -> retrieve contexto -> chamar LLM -> formatar resposta
+  - *Depende de: aula2-rag-com-vetores*
 
-- [ ] **aula2-tool-logging** - Tool Call Logging & Observability
-  - Log all LLM tool invocations, embeddings requests, and vector search queries
-  - *Depends on: aula1-mcp-github*
+- [ ] **aula2-log-tools** - Logging de Chamadas de Tools & Observabilidade
+  - Registrar todas as invocações de tools do LLM, requisições de embeddings, e queries de busca vetorial
+  - *Depende de: aula1-mcp-github*
 
-#### Frontend & Deployment Mínimo (2 todos)
-- [ ] **aula2-frontend-upload** - Document Upload UI (Extra)
-  - Add file upload component to React frontend, show ingestion progress and status
-  - *Depends on: aula1-frontend-basic*
+#### Frontend & Deployment Mínimo (2 tarefas)
+- [ ] **aula2-frontend-upload** - UI de Upload de Documentos (Extra)
+  - Adicionar componente de upload de arquivo ao frontend React, mostrar progresso e status de ingestão
+  - *Depende de: aula1-frontend-basico*
 
 ---
 
-## Aula 3: Evaluation & Observabilidade (12 todos)
+## Aula 3: Avaliação & Observabilidade (12 tarefas)
 
 **Objetivos de Aprendizado**:
 - Definir métricas de avaliação para agentes
@@ -170,96 +170,96 @@ Setup local: PostgreSQL 15, Redis (opcional), Flyway migrations, JPA entities, A
 - Rastreamento de custos e performance
 - Testes integrados e CI/CD
 
-### PENDING
+### PENDENTES
 
-#### Avaliação de Agentes (4 todos)
-- [ ] **aula3-agent-eval-theory** - Agent Evaluation Framework Theory
-  - Study metrics: accuracy, latency, cost, hallucination rate, citation quality, tool effectiveness
-  - *Depends on: aula2-agent-basics*
+#### Avaliação de Agentes (4 tarefas)
+- [ ] **aula3-teoria-avaliacao** - Teoria de Framework de Avaliação de Agentes
+  - Estudar métricas: accuracy, latência, custo, hallucination rate, qualidade de citações, efetividade de tools
+  - *Depende de: aula2-agente-basico*
 
-- [ ] **aula3-execution-tracking** - Execution Tracking & Step Logging
-  - Store execution history with steps, timestamps, tool calls, and LLM responses in database
-  - *Depends on: aula2-agent-basics*
+- [ ] **aula3-rastreamento-execucao** - Rastreamento de Execução & Step Logging
+  - Armazenar histórico de execução com steps, timestamps, chamadas de tools, e respostas de LLM em banco
+  - *Depende de: aula2-agente-basico*
 
-- [ ] **aula3-agent-metrics-collection** - Agent Performance Metrics
-  - Collect latency, token usage, cost per execution, tool success rates
-  - *Depends on: aula3-execution-tracking*
+- [ ] **aula3-coleta-metricas** - Métricas de Performance de Agentes
+  - Coletar latência, uso de tokens, custo por execução, taxas de sucesso de tools
+  - *Depende de: aula3-rastreamento-execucao*
 
-- [ ] **aula3-eval-framework** - Evaluation Framework: Metrics & Reports
-  - Build service to analyze executions: calculate metrics, generate performance reports with evidence
-  - *Depends on: aula3-agent-metrics-collection*
+- [ ] **aula3-framework-eval** - Framework de Avaliação: Métricas & Relatórios
+  - Construir serviço para analisar execuções: calcular métricas, gerar relatórios de performance com evidência
+  - *Depende de: aula3-coleta-metricas*
 
-#### Observabilidade & Tracing (3 todos)
-- [ ] **aula3-otel-setup** - OpenTelemetry Integration
-  - Configure OTEL SDK, instrument Spring Boot, collect traces for agent workflows
-  - *Depends on: pressupostos-actuator*
+#### Observabilidade & Tracing (3 tarefas)
+- [ ] **aula3-otel-setup** - Integração OpenTelemetry
+  - Configurar SDK OTEL, instrumentar Spring Boot, coletar traces para workflows de agentes
+  - *Depende de: pressupostos-actuator*
 
-- [ ] **aula3-distributed-tracing** - Distributed Tracing for Agent Calls
-  - Implement trace propagation across MCP calls, embeddings, LLM requests
-  - *Depends on: aula3-otel-setup*
+- [ ] **aula3-distributed-tracing** - Rastreamento Distribuído para Chamadas de Agentes
+  - Implementar propagação de traces através de chamadas MCP, embeddings, requisições de LLM
+  - *Depende de: aula3-otel-setup*
 
-- [ ] **aula3-cost-tracking** - Cost Tracking for Gemini API
-  - Calculate costs based on input/output tokens, store in audit log
-  - *Depends on: aula2-embedding-service*
+- [ ] **aula3-rastreamento-custos** - Rastreamento de Custos da Gemini API
+  - Calcular custos baseado em tokens de input/output, armazenar em log de auditoria
+  - *Depende de: aula2-servico-embedding*
 
-#### Testes & Deployment (5 todos)
-- [ ] **aula3-unit-tests** - Unit Tests (JUnit 5)
-  - Write tests for RAG, embedding service, vector search, agent logic
-  - *Depends on: aula2-semantic-search*
+#### Testes & Deployment (5 tarefas)
+- [ ] **aula3-testes-unitarios** - Testes Unitários (JUnit 5)
+  - Escrever testes para RAG, serviço de embedding, busca vetorial, lógica de agentes
+  - *Depende de: aula2-busca-semantica*
 
-- [ ] **aula3-integration-tests** - Integration Tests with Testcontainers
-  - Build tests for PostgreSQL, pgvector, MCP mocks, end-to-end agent workflows
-  - *Depends on: aula3-unit-tests*
+- [ ] **aula3-testes-integracao** - Testes de Integração com Testcontainers
+  - Construir testes para PostgreSQL, pgvector, mocks MCP, workflows end-to-end de agentes
+  - *Depende de: aula3-testes-unitarios*
 
-- [ ] **aula3-ci-cd-basics** - CI/CD Pipeline Basics (GitHub Actions) (Extra)
-  - Create workflow for build, test, lint, generate test coverage reports
-  - *Depends on: aula3-integration-tests*
+- [ ] **aula3-ci-cd-basico** - CI/CD Pipeline Básico (GitHub Actions) (Extra)
+  - Criar workflow para build, test, lint, gerar relatórios de cobertura de testes
+  - *Depende de: aula3-testes-integracao*
 
-- [ ] **aula3-deployment-guide** - Local Setup Guide & Environment Configuration (Extra)
-  - Document how to set up PostgreSQL locally, Maven config, IDE setup, run application
-  - *Depends on: aula3-ci-cd-basics*
+- [ ] **aula3-guia-deployment** - Guia de Setup Local & Configuração de Ambiente (Extra)
+  - Documentar como configurar PostgreSQL localmente, config Maven, setup de IDE, rodar aplicação
+  - *Depende de: aula3-ci-cd-basico*
 
 ---
 
 ## Resumo de Dependências
 
 \\\
-Pressupostos (5) ← cleaned up, only new items
-├── Aula 1 (11): MCP + RAG basics
-├── Aula 2 (10): Vector DBs + Embeddings
-└── Aula 3 (12): Evaluation + Observability
+Pressupostos (5) ← limpo, apenas itens novos
+├── Aula 1 (11): MCP + RAG
+├── Aula 2 (10): Bancos Vetoriais + Embeddings
+└── Aula 3 (12): Avaliação + Observabilidade
 \\\
 
-**Total: 40 todos acadêmicos (removidos 2 itens já feitos)**
+**Total: 40 tarefas acadêmicas (removidos 2 itens já feitos)**
 
 ---
 
 ## Princípios Chave
 
 ✓ **MCP-first**: Usar servidores MCP externos para integração  
-✓ **Evidence-based**: Distinguir fatos recuperados de interpretação do modelo  
-✓ **Observable**: Logging de ferramentas, métricas, custos  
-✓ **Testable**: Testes unitários, integrados, end-to-end  
-✓ **Local Development**: PostgreSQL, Redis, Spring Boot rodando na máquina  
+✓ **Baseado em Evidência**: Distinguir fatos recuperados de interpretação do modelo  
+✓ **Observável**: Logging de ferramentas, métricas, custos  
+✓ **Testável**: Testes unitários, integrados, end-to-end  
+✓ **Desenvolvimento Local**: PostgreSQL, Redis, Spring Boot rodando na máquina  
 ✓ **Educacional**: Conceitos teóricos + implementação prática
 
 ---
 
-## Setup Local Checklist
+## Checklist de Setup Local
 
 **Antes de Começar:**
 - [ ] Java 17+ instalado ✅ (Java 21 no pom.xml)
 - [ ] Maven 3.8+ instalado ✅ (Maven wrapper pronto)
 - [ ] PostgreSQL 15 instalado com extensão pgvector (TODO)
 - [ ] Redis instalado (opcional, para MVP não é obrigatório)
-- [ ] Gemini API key configurada em variável de ambiente
+- [ ] Chave Gemini API configurada em variável de ambiente
 
 ---
 
 ## Métricas de Sucesso por Aula
 
 ### Aula 1 ✓
-- Sistema pode recuperar documentos por keyword
+- Sistema consegue recuperar documentos por keyword
 - Clients MCP funcionam com GitHub, Git, Filesystem
 - Gemini API integrado e gerando respostas
 
