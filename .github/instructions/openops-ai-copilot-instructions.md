@@ -42,7 +42,7 @@ consequential write operations.
     require approval.
 -   **Least privilege:** Grant each MCP server only the access it needs.
     Never expose unrestricted filesystem, repository, or account access.
--   **Provider separation:** Keep Gemini-specific configuration behind
+-   **Provider separation:** Keep OpenAI-specific configuration behind
     Spring AI abstractions where practical, so another model provider
     can be added later without redesigning the application.
 -   **Modular monolith first:** Start with one Spring Boot application
@@ -69,8 +69,7 @@ adding or upgrading dependencies; do not invent version numbers.
 
   AI framework                        Spring AI
 
-  LLM provider                        Google Gemini through the Google AI
-                                      / Gemini Developer API
+  LLM provider                        OpenAI through the OpenAI API
 
   Frontend                            React + TypeScript
 
@@ -97,12 +96,11 @@ adding or upgrading dependencies; do not invent version numbers.
                                       and Testcontainers where useful
   -----------------------------------------------------------------------
 
-### Gemini integration requirements
+### OpenAI integration requirements
 
--   Use the **Gemini Developer API** with an API key obtained from
-    Google AI Studio, unless the project explicitly adopts Vertex AI
-    later.
--   Integrate Gemini through the Spring AI Google GenAI model
+-   Use the **OpenAI API** with an API key obtained from
+    https://platform.openai.com/api-keys.
+-   Integrate OpenAI through the Spring AI OpenAI model
     integration supported by the selected Spring AI release.
 -   Keep the API key in an environment variable or secret manager. Never
     commit it, print it in logs, expose it to the frontend, or place it
@@ -113,11 +111,11 @@ adding or upgrading dependencies; do not invent version numbers.
     tokens and other supported options.
 -   Handle provider errors, rate limits, timeouts and transient failures
     explicitly.
--   Do not assume every Gemini model supports every feature identically.
+-   Do not assume every OpenAI model supports every feature identically.
     Verify tool-calling, structured-output, embedding and token-usage
     support for the selected model and Spring AI version.
--   Use Gemini for chat and agent reasoning. For embeddings, select a
-    Google embedding model supported by the chosen Spring AI
+-   Use OpenAI for chat and agent reasoning. For embeddings, select an
+    OpenAI embedding model supported by the chosen Spring AI
     integration, or a separately configured embedding provider. Do not
     assume the chat model itself is an embedding model.
 -   Keep provider-specific behavior behind application-level interfaces
@@ -129,13 +127,12 @@ chosen Spring AI version):
 ``` yaml
 spring:
   ai:
-    google:
-      genai:
-        api-key: ${GEMINI_API_KEY}
-        chat:
-          options:
-            model: ${GEMINI_MODEL}
-            temperature: 0.2
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.2
 ```
 
 Treat this as an illustrative configuration, not a guarantee that every
@@ -305,7 +302,7 @@ enforcement. - Latency, reliability and token consumption.
 Create a small, version-controlled evaluation dataset with
 representative requests and expected outcomes. Prefer deterministic
 tests with mocked LLM and MCP responses for CI; use a separate opt-in
-integration test suite for live Gemini and MCP services.
+integration test suite for live OpenAI and MCP services.
 
 ## 6. High-level architecture
 
@@ -327,7 +324,7 @@ Spring Boot REST API
         |
         +---- Model Adapter
         |          |
-        |          +---- Gemini Developer API
+        |          +---- OpenAI API
         |
         +---- MCP Client Layer
         |          |
@@ -360,7 +357,7 @@ Suggested logical modules:
 -   `conversation`: sessions, messages and conversation history.
 -   `orchestration`: workflow lifecycle, planning and coordination.
 -   `agent`: agent responsibilities, instructions and output contracts.
--   `model`: Gemini configuration and model-facing abstractions.
+-   `model`: OpenAI configuration and model-facing abstractions.
 -   `mcp`: MCP client configuration, server registry, tool metadata and
     execution policies.
 -   `knowledge`: ingestion, chunking, embeddings and retrieval.
@@ -378,12 +375,12 @@ are only used once.
 
 Security is part of the MVP, not a final polish task.
 
--   Keep `GEMINI_API_KEY`, GitHub credentials and other secrets outside
+-   Keep `OPENAI_API_KEY`, GitHub credentials and other secrets outside
     source control.
 -   Provide `.env.example` with placeholder values only.
 -   Add `.env`, local secret files and sensitive configuration to
     `.gitignore`.
--   Never send Gemini API keys or MCP credentials to the browser.
+-   Never send OpenAI API keys or MCP credentials to the browser.
 -   Use authentication for application endpoints before exposing the
     application beyond local development.
 -   Enforce authorization on conversations, repositories, documents and
@@ -408,11 +405,11 @@ Security is part of the MVP, not a final polish task.
 
 ### Phase 1 --- Working MVP
 
-Goal: a user can chat with Gemini and inspect a repository using real
+Goal: a user can chat with OpenAI and inspect a repository using real
 MCP servers.
 
-Deliver: - Spring Boot application and basic React interface. - Gemini
-Developer API integration through Spring AI. - MCP client connected to
+Deliver: - Spring Boot application and basic React interface. - OpenAI
+API integration through Spring AI. - MCP client connected to
 GitHub, Git and Filesystem servers. - Basic tool discovery and
 invocation. - Conversation history. - Visible tool execution trace. -
 Error and timeout handling. - Read-only repository analysis.
@@ -483,7 +480,7 @@ When generating or modifying code, follow these instructions:
 9.  Validate external input and handle errors explicitly.
 10. Write unit tests for business rules and integration tests for
     important Spring, database and MCP boundaries.
-11. Mock Gemini and MCP interactions in deterministic automated tests.
+11. Mock OpenAI and MCP interactions in deterministic automated tests.
     Do not make live API calls in ordinary unit tests.
 12. Do not invent Spring AI classes, methods, configuration keys or MCP
     APIs. Check the dependency version and official documentation before
@@ -538,16 +535,16 @@ User asks a repository question
 Spring Boot receives the request
         |
         v
-Spring AI sends the request to Gemini
+Spring AI sends the request to OpenAI
         |
         v
-Gemini selects an available MCP tool
+OpenAI selects an available MCP tool
         |
         v
 Spring AI MCP client invokes the external server
         |
         v
-Tool result is returned to Gemini
+Tool result is returned to OpenAI
         |
         v
 Assistant responds with evidence
@@ -556,7 +553,7 @@ Assistant responds with evidence
 UI displays the answer and tool execution trace
 ```
 
-**Primary success criterion:** demonstrate a real Gemini-powered
+**Primary success criterion:** demonstrate a real OpenAI-powered
 conversation that invokes at least one tool from an independently
 running MCP server and returns a response grounded in that tool's
 result.

@@ -21,7 +21,7 @@ Setup com Docker: Docker Compose stack, PostgreSQL 15 container, Redis container
 
 ### Aula 1: MCP & RAG (11 tarefas)
 **Conceitos**: Arquitetura MCP, integração Spring, RAG (retrieval, context injection, geração)
-**Prático**: Clientes MCP (GitHub, Git, Filesystem), busca por keyword, Gemini API
+**Prático**: Clientes MCP (GitHub, Git, Filesystem), busca por keyword, OpenAI API
 
 ### Aula 2: Bancos Vetoriais & Embeddings (10 tarefas)
 **Conceitos**: Embeddings, busca por similaridade, armazenamento vetorial
@@ -77,7 +77,7 @@ Setup com Docker: Docker Compose stack, PostgreSQL 15 container, Redis container
 - Entender arquitetura e protocolo MCP
 - Integrar clientes MCP em Spring Boot
 - Compreender padrões RAG: retrieval, context injection, geração
-- Configurar LLM com Gemini API
+- Configurar LLM com OpenAI API
 
 ### PENDENTES
 
@@ -109,8 +109,8 @@ Setup com Docker: Docker Compose stack, PostgreSQL 15 container, Redis container
 - [ ] **aula1-rag-teoria** - Conceitos de Arquitetura RAG & Retrieval
   - Estudar padrões RAG: chunking de documentos, estratégias de retrieval, context injection, source attribution
 
-- [ ] **aula1-rag-gemini-config** - Integração Gemini API com Spring AI
-  - Configurar Google AI SDK, cliente Gemini do Spring AI, gerenciamento de chaves API via secrets Docker
+- [ ] **aula1-rag-openai-config** - Integração OpenAI API com Spring AI
+  - Configurar OpenAI SDK, cliente OpenAI do Spring AI, gerenciamento de chaves API via secrets Docker
   - Abstração de provider com suporte a múltiplos LLMs
   - *Depende de: pressupostos-actuator*
 
@@ -126,7 +126,7 @@ Setup com Docker: Docker Compose stack, PostgreSQL 15 container, Redis container
 - [ ] **aula1-frontend-basico** - Interface de Chat React Básica (Extra)
   - Criar UI de chat mínima com entrada de mensagens e display, conectar ao stub da API backend
   - Container NGINX para servir frontend (opcional multi-container)
-  - *Depende de: aula1-rag-gemini-config*
+  - *Depende de: aula1-rag-openai-config*
 
 ---
 
@@ -135,7 +135,7 @@ Setup com Docker: Docker Compose stack, PostgreSQL 15 container, Redis container
 **Objetivos de Aprendizado**:
 - Compreender embeddings e representações vetoriais
 - Implementar busca semântica com pgvector
-- Integrar embeddings do Gemini
+- Integrar embeddings do OpenAI
 - Construir agente básico com LLM
 
 ### PENDENTES
@@ -144,10 +144,10 @@ Setup com Docker: Docker Compose stack, PostgreSQL 15 container, Redis container
 - [ ] **aula2-embeddings-teoria** - Teoria de Embeddings & Similaridade Vetorial
   - Estudar modelos de embedding, dimensionalidade, métricas de similaridade (coseno, euclidiana), operações vetoriais
 
-- [ ] **aula2-servico-embedding** - Serviço de Embedding Vetorial com Gemini
-  - Implementar geração de embeddings usando Google Gemini embedding API, processamento em batch
+- [ ] **aula2-servico-embedding** - Serviço de Embedding Vetorial com OpenAI
+  - Implementar geração de embeddings usando OpenAI embedding API, processamento em batch
   - Cache de embeddings usando Redis container
-  - *Depende de: aula1-rag-gemini-config*
+  - *Depende de: aula1-rag-openai-config*
 
 - [ ] **aula2-schema-pgvector** - Schema pgvector: Embeddings de Documentos
   - Adicionar coluna vetorial na tabela Document, criar índices para busca por similaridade
@@ -221,7 +221,7 @@ Setup com Docker: Docker Compose stack, PostgreSQL 15 container, Redis container
   - Implementar propagação de traces através de chamadas MCP, embeddings, requisições de LLM
   - *Depende de: aula3-otel-setup*
 
-- [ ] **aula3-rastreamento-custos** - Rastreamento de Custos da Gemini API
+- [ ] **aula3-rastreamento-custos** - Rastreamento de Custos da OpenAI API
   - Calcular custos baseado em tokens de input/output, armazenar em log de auditoria
   - *Depende de: aula2-servico-embedding*
 
@@ -306,7 +306,7 @@ Profiles:
 **Antes de Começar:**
 - [ ] Docker Desktop (Windows/Mac) ou Docker + Docker Compose (Linux) instalados
 - [ ] Git instalado ✅
-- [ ] Chave Gemini API em variável de ambiente (ou .env)
+- [ ] Chave OpenAI API em variável de ambiente (ou .env)
 - [ ] 4GB RAM disponível para containers
 
 **Quick Start:**
@@ -341,7 +341,7 @@ docker-compose logs -f backend
 ### Aula 1 ✓
 - Sistema consegue recuperar documentos por keyword (via container)
 - Clients MCP funcionam com GitHub, Git, Filesystem
-- Gemini API integrado (secrets via env/secrets Docker) e gerando respostas
+- OpenAI API integrado (secrets via env/secrets Docker) e gerando respostas
 - API respondendo em http://localhost:8080
 
 ### Aula 2 ✓

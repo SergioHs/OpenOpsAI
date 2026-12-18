@@ -70,11 +70,11 @@ public class ToolService {
                 ## Setup
                 - Java 21+
                 - Spring Boot 3.3.0
-                - Gemini API Key
+                - OpenAI API Key
                 
                 ## Running
                 ```bash
-                export GEMINI_API_KEY=your-key
+                export OPENAI_API_KEY=your-key
                 mvn spring-boot:run
                 ```""";
                 
@@ -91,10 +91,10 @@ public class ToolService {
             Query: %s
             
             Results (5 matches):
-            1. GeminiService.java:34 - public String chat(String message)
+            1. OpenAIService.java:34 - public String chat(String message)
             2. ChatController.java:16 - @PostMapping("/api/chat")
             3. ToolService.java:5 - public ToolCall execute...()
-            4. application.yml:12 - gemini.api.key
+            4. application.yml:12 - openai.api.key
             5. ChatResponse.java:3 - record ChatResponse(String response)
             
             Search completed in 125ms
